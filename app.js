@@ -13,6 +13,42 @@ let currentQuestions = [];
 let isReviewMode = false;
 let timerInterval = null;
 
+// Dark mode utilities
+function initDarkMode() {
+    // Check localStorage for saved preference
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = savedTheme === 'dark' || (savedTheme === 'auto' && prefersDark) ? 'dark' : 'light';
+    
+    applyTheme(theme);
+}
+
+function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    const body = document.body;
+    const themeIcon = document.getElementById('themeIcon');
+    
+    if (isDark) {
+        body.classList.add('dark-mode');
+        themeIcon.textContent = '☀️';
+        localStorage.setItem('theme', 'dark');
+    } else {
+        body.classList.remove('dark-mode');
+        themeIcon.textContent = '🌙';
+        localStorage.setItem('theme', 'light');
+    }
+}
+
+function toggleDarkMode() {
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    applyTheme(isDarkMode ? 'light' : 'dark');
+}
+
+// Initialize dark mode on page load
+window.addEventListener('DOMContentLoaded', () => {
+    initDarkMode();
+});
+
 // IP-based access control
 let userIP = 'Unknown';
 const ADMIN_IP = '188.24.53.198'; // Only this IP can see settings
